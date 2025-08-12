@@ -1,8 +1,8 @@
-import {useState} from "react";
 import Login from "../pages/login/login";
-import Register from "../pages/register/reigster";
-import FlexExample from "../components/flex";
+import Register from "../pages/register/register";
 import {createBrowserRouter, RouterProvider} from "react-router";
+import { Toaster } from "react-hot-toast";
+import Home from "../pages/home/home"; 
 
 function App() {
   const router = createBrowserRouter([
@@ -19,8 +19,8 @@ function App() {
       element: <Register />,
     },
     {
-      path: "/flex-example",
-      element: <FlexExample />,
+      path: "/home",
+      element: <Home />,
     },
     {
       path: "*",
@@ -30,6 +30,7 @@ function App() {
 
   return (
     <>
+    <Toaster/>
       <RouterProvider router={router} />
     </>
   );

@@ -1,5 +1,8 @@
 import {useState} from "react";
-import {Link} from "react-router";
+import {Link,useNavigate} from "react-router";
+import {baseUrl} from "../../constant";
+import {toast} from "react-hot-toast";
+
 
 const Login = () => {
   const [formData, setFormData] = useState({
@@ -7,6 +10,37 @@ const Login = () => {
     password: "",
   });
 
+const Navigate = useNavigate();
+
+async function login(e){
+try{
+  e.preventDefault();
+
+const form =new FormData();
+// herna parni   
+  form.append("email", formData.email);  
+  form.append("password", formData.password);
+  
+  var response=  await fetch(`${baseUrl}/auth/login.php`,{
+  method: "POST",
+  body: (form),
+  })
+
+  var data = await response.json();
+
+  if(data.success){
+    toast.success("login successful!");
+    Navigate("/home");
+  }
+  else{
+    toast.error(data.message || "login failed. Please try again.");
+  }
+
+
+}catch(error){
+    toast.error("An error occurred. Please try again later.");
+  }
+}
   return (
     <>
       <div
@@ -37,12 +71,7 @@ const Login = () => {
           }}
         >
           <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              console.log(e);
-              console.log("Form submitted");
-              console.log(formData);
-            }}
+            onSubmit={login}
             style={{
               display: "flex",
               maxWidth: "400px",
@@ -100,7 +129,7 @@ const Login = () => {
               }
             />
             <button className="button" type="submit">
-              Register
+              Login
             </button>
             <span>
               Don't have an account? <Link to="/register">Register</Link>

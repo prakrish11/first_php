@@ -1,12 +1,43 @@
 import {useState} from "react";
-import {Link} from "react-router";
+import toast from "react-hot-toast";
+import {Link, useNavigate} from "react-router";
+import {baseUrl} from "../../constant";
 
 const Register = ({setCount}) => {
   const [formData, setFormData] = useState({
-    fullName: "",
+    full_name: "",
     email: "",
     password: "",
   });
+
+  const Navigate = useNavigate();
+
+// august11 connecting tobackend
+async function register(e){
+
+  e.preventDefault();
+
+const form =new FormData();
+// herna parni 
+  form.append("full_name", formData.full_name);  
+  form.append("email", formData.email);  
+  form.append("password", formData.password);
+  
+  var response=  await fetch(`${baseUrl}/auth/register.php`,{  //way of calling api
+  method: "POST",
+  body: form,
+  })
+
+  var data = await response.json();
+
+  if(data.success){
+    toast.success("Registration successful!");
+    Navigate("/login");
+  }
+  else{
+    toast.error(data.message || "Registration failed. Please try again.");
+  }
+} // <-- Close async function
 
   return (
     <>
@@ -38,12 +69,7 @@ const Register = ({setCount}) => {
           }}
         >
           <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              console.log(e);
-              console.log("Form submitted");
-              console.log(formData);
-            }}
+            onSubmit={register}
             style={{
               display: "flex",
               maxWidth: "400px",
@@ -75,11 +101,11 @@ const Register = ({setCount}) => {
             </div>
             <input
               required
-              value={formData.fullName}
+              value={formData.full_name}
               onChange={(e) =>
                 setFormData({
                   ...formData,
-                  fullName: e.target.value,
+                  full_name: e.target.value,
                 })
               }
               className="input"
@@ -123,6 +149,6 @@ const Register = ({setCount}) => {
       </div>
     </>
   );
-};
+}; // <-- Close component
 
 export default Register;
